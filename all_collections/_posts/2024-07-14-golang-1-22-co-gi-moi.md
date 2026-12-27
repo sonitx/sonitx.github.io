@@ -1,5 +1,6 @@
 ---
 layout: post
+published: false
 title: Golang 1.22 có gì mới?
 date: 2024-07-14
 categories: ["golang"]

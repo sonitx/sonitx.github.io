@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
   {% include head.html %}
   <body>
     <main>
       {% include header.html %}
       <section class="article">
         <div class="article-header">
-          <h2 class="article-title">{{page.title}}</h2>
+          <h1 class="article-title">{{page.title}}</h1>
           <small class="date">{{page.date | date_to_string}}</small>
           <div class="categories">
             {% for c in page.categories %}
@@ -15,6 +15,10 @@
           </div>
         </div>
         <div class="content">{{content}}</div>
+        <nav class="post-nav" aria-label="Bài viết khác">
+          {% if page.previous.url %}<p>← Bài trước: <a href="{{site.baseurl}}{{page.previous.url}}">{{page.previous.title}}</a></p>{% endif %}
+          {% if page.next.url %}<p>Bài sau: <a href="{{site.baseurl}}{{page.next.url}}">{{page.next.title}}</a> →</p>{% endif %}
+        </nav>
       </section>
       {% include footer.html %}
     </main>

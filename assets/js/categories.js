@@ -1,14 +1,14 @@
 ---
 ---
 
-const categories = { {% for category in site.categories %}{% capture category_name %}{{ category | first }}{% endcapture %}{{ category_name | replace: " ", "_" }}: [{% for post in site.categories[category_name] %}{ url: `{{ site.baseurl }}{{ post.url }}`, date: `{{post.date | date_to_string}}`, title: `{{post.title}}`},{% endfor %}],{% endfor %} }
+const categories = { {% for category in site.categories %}{{ category[0] | jsonify }}: [{% for post in category[1] %}{ url: {{ post.url | prepend: site.baseurl | jsonify }}, date: {{ post.date | date_to_string | jsonify }}, title: {{ post.title | jsonify }} },{% endfor %}],{% endfor %} };
 
-console.log(categories)
+
 
 window.onload = function () {
   document.querySelectorAll(".category").forEach((category) => {
     category.addEventListener("click", function (e) {
-      const posts = categories[e.target.innerText.replace(" ","_")];
+      const posts = categories[e.target.textContent.trim()];
       let html = ``
       posts.forEach(post=>{
         html += `
@@ -18,7 +18,7 @@ window.onload = function () {
         </a>
         `
       })
-      document.querySelector("#category-modal-title").innerText = e.target.innerText;
+      document.querySelector("#category-modal-title").innerText = e.target.textContent.trim();
       document.querySelector("#category-modal-content").innerHTML = html;
       document.querySelector("#category-modal-bg").classList.toggle("open");
       document.querySelector("#category-modal").classList.toggle("open");
