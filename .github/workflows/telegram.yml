@@ -4,8 +4,12 @@ on:
   push:
     branches: [main]
     paths: ["all_collections/_posts/*.md"]
-  # Chạy tay: chỉ kiểm tra token và quyền đăng của bot, không gửi tin.
+  # Chạy tay: kiểm tra token và quyền đăng của bot. Điền "post" để gửi thêm bài đó.
   workflow_dispatch:
+    inputs:
+      post:
+        description: "Tên file bài cần gửi, ví dụ 2026-12-27-ban-tin-....md (để trống: chỉ kiểm tra)"
+        required: false
 
 permissions:
   contents: read
@@ -23,6 +27,11 @@ jobs:
       - name: Kiểm tra bot
         if: github.event_name == 'workflow_dispatch'
         run: ruby .github/scripts/telegram.rb check
+      - name: Gửi bài được chọn
+        if: github.event_name == 'workflow_dispatch' && inputs.post != ''
+        env:
+          POST: ${{ inputs.post }}
+        run: ruby .github/scripts/telegram.rb send "all_collections/_posts/$(basename "$POST")"
       - name: Gửi bài mới
         if: github.event_name == 'push'
         env:
