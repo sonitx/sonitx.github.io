@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Bản tin Architect 26/12: Debezium, Postgres HA và AI agent"
+title: "Bản Tin Solution Architect ngày 26/12/2026: Debezium, Postgres, AI agent"
 date: 2026-12-26 08:00:00 +0700
 categories: ["Database", "Hệ phân tán", "AI system"]
 description: "Bản tin cho Solution Architect 26/12: lỗi mất dữ liệu trong Debezium, đúng đắn phần mềm, Postgres HA tiết kiệm, suy luận LLM và sandbox cho AI agent."

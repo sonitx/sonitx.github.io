@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Bản tin Architect 27/12: bug trong Iceberg, Flink 2.4 và Rust"
+title: "Bản Tin Solution Architect ngày 27/12/2026: Iceberg, Flink, Rust"
 date: 2026-12-27 08:00:00 +0700
 categories: ["Database", "Kiến trúc hệ thống", "Ngôn ngữ lập trình"]
 description: "Bản tin cho Solution Architect 27/12: bug trong Apache Iceberg, lưu ý khi nâng Flink 2.4, tốc độ biên dịch Rust, bảo mật hyper và Rust trên GPU."
