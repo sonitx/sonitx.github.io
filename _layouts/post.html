@@ -2,26 +2,43 @@
 <html lang="vi">
   {% include head.html %}
   <body>
-    <main>
-      {% include header.html %}
-      <section class="article">
+    {% include header.html %}
+    <main class="wrap columns">
+      <article class="article post">
         <div class="article-header">
+          {% if page.collection == "posts" %}<div class="mono">{{page.date | date: "%d/%m/%Y"}}</div>{% endif %}
           <h1 class="article-title">{{page.title}}</h1>
-          <small class="date">{{page.date | date_to_string}}</small>
           <div class="categories">
-            {% for c in page.categories %}
-            <a href="#!" class="category">{{c}}</a>
-            {% endfor %}
+            {% for c in page.categories %}<button type="button" class="category">{{c}}</button>{% endfor %}
           </div>
         </div>
-        <div class="content">{{content}}</div>
+        {% assign body = content | replace: '<p><strong>Lời khuyên cho architect:</strong>', '<p class="tip"><strong>Lời khuyên cho architect:</strong>' | replace: '<table>', '<div class="table-wrap"><table>' | replace: '</table>', '</table></div>' %}
+        <div class="content">{{body}}</div>
+        {% if page.collection == "posts" %}
         <nav class="post-nav" aria-label="Bài viết khác">
           {% if page.previous.url %}<p>← Bài trước: <a href="{{site.baseurl}}{{page.previous.url}}">{{page.previous.title}}</a></p>{% endif %}
           {% if page.next.url %}<p>Bài sau: <a href="{{site.baseurl}}{{page.next.url}}">{{page.next.title}}</a> →</p>{% endif %}
         </nav>
-      </section>
-      {% include footer.html %}
+        {% endif %}
+      </article>
+      <aside class="toc" aria-label="Mục lục" hidden>
+        <div class="mono">Trong bài này</div>
+      </aside>
     </main>
-    {% include category-modal.html%}
+    {% include footer.html %}
+    {% include category-modal.html %}
+    <script>
+      (function () {
+        var toc = document.querySelector(".toc");
+        var heads = document.querySelectorAll(".content h2[id]");
+        heads.forEach(function (h) {
+          var a = document.createElement("a");
+          a.href = "#" + h.id;
+          a.textContent = h.textContent;
+          toc.appendChild(a);
+        });
+        if (heads.length > 1) toc.hidden = false;
+      })();
+    </script>
   </body>
 </html>

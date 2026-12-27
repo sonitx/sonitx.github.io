@@ -4,13 +4,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   {% seo %}
   {% feed_meta %}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" />
   {% if page.layout == "post" %}
-  <link rel="stylesheet" href="{{site.baseurl}}/assets/css/post.css" />
   <link rel="stylesheet" href="{{site.baseurl}}/assets/css/syntax.css" />
-  {% else %}
-  <link rel="stylesheet" href="{{site.baseurl}}/assets/css/blog.css" />
-  {%endif%}
-  <link rel="stylesheet" href="{{site.baseurl}}/assets/css/common.css" />
+  {% endif %}
+  <link rel="stylesheet" href="{{site.baseurl}}/assets/css/site.css" />
   <script src="{{site.baseurl}}/assets/js/categories.js"></script>
   <script>
     const currentTheme = localStorage.getItem("theme");

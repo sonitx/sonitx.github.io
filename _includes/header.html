@@ -1,20 +1,13 @@
-<header>
-  <a class="site-title" href="{{site.baseurl}}/">{{site.title}}</a>
-  <a href="{{site.baseurl}}/gioi-thieu/">Giới thiệu</a>
-  <!-- dark/light mode -->
-  <span id="dark-mode-toggle" style="cursor: pointer">
-    <svg
-      stroke="currentColor"
-      fill="currentColor"
-      stroke-width="0"
-      viewBox="0 0 16 16"
-      height="1.2em"
-      width="1.2em"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path
-        d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm0 13V2a6 6 0 1 1 0 12z"
-      ></path>
-    </svg>
-  </span>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="{{site.baseurl}}/">{{site.title}}<span>/architect</span></a>
+    <nav class="site-nav" aria-label="Điều hướng chính">
+      <a href="{{site.baseurl}}/">Bản tin</a>
+      <a href="{{site.baseurl}}/#chu-de">Chủ đề</a>
+      <a href="{{site.baseurl}}/gioi-thieu/">Giới thiệu</a>
+      <button type="button" id="dark-mode-toggle" aria-label="Đổi giao diện sáng/tối">
+        <svg aria-hidden="true" fill="currentColor" viewBox="0 0 16 16" height="18" width="18"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm0 13V2a6 6 0 1 1 0 12z"></path></svg>
+      </button>
+    </nav>
+  </div>
 </header>

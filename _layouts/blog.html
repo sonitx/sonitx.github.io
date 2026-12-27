@@ -2,27 +2,54 @@
 <html lang="vi">
   {% include head.html %}
   <body>
+    {% include header.html %}
     <main>
-      {% include header.html %} {% include bio.html %}
-      <section class="articles">
-        {% for post in site.posts %}
-        <article class="article">
-          <h2 class="article-title">
-            <a href="{{site.baseurl}}{{post.url}}"> {{post.title}} </a>
-          </h2>
-          <small class="date">{{post.date | date_to_string}}</small>
-          <div class="categories">
-            {% for c in post.categories %}
-            <a href="#!" data-base-url="{{site.baseurl}}" class="category"
-              >{{c}}</a
-            >
-            {% endfor %}
+      <section class="hero">
+        <div class="wrap">
+          <div class="hero-text">
+            <div class="mono">// dành cho Solution Architect</div>
+            <h1>Thiết kế hệ thống tốt hơn, mỗi ngày một chút</h1>
+            <p>Tin công nghệ chọn lọc và lời khuyên thực tế về AI system, kiến trúc, database và hiệu năng.</p>
+            <div class="actions">
+              {% assign latest = site.posts.first %}
+              {% if latest %}<a class="btn primary" href="{{site.baseurl}}{{latest.url}}">Đọc bản tin mới nhất</a>{% endif %}
+              <a class="btn" href="{{site.baseurl}}/gioi-thieu/">Về trang này</a>
+            </div>
           </div>
-        </article>
-        {%endfor%}
+          <svg role="img" aria-label="Sơ đồ: các nguồn tin được chọn lọc thành lời khuyên cho architect" viewBox="0 0 360 260">
+            <g fill="var(--card)" stroke="var(--acc)" stroke-width="1.5">
+              <rect x="10" y="20" width="130" height="52" rx="8"></rect><rect x="10" y="104" width="130" height="52" rx="8"></rect><rect x="10" y="188" width="130" height="52" rx="8"></rect><rect x="220" y="104" width="130" height="52" rx="8"></rect>
+            </g>
+            <g fill="none" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="5 5">
+              <path d="M140 46H180V130H220"></path><path d="M140 130H220"></path><path d="M140 214H180V130"></path>
+            </g>
+            <g fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle">
+              <text x="75" y="51">blog kỹ thuật</text><text x="75" y="135">tin công nghệ</text><text x="75" y="219">GitHub trend</text><text x="285" y="135">lời khuyên</text>
+            </g>
+          </svg>
+        </div>
       </section>
-      {% include footer.html %}
+      <div class="wrap columns">
+        <section class="feed">
+          <h2>Bản tin mới nhất</h2>
+          {% for post in site.posts %}
+          <article class="card">
+            <div class="mono">{{post.date | date: "%d/%m/%Y"}} · {{post.categories | join: " · "}}</div>
+            <h3><a href="{{site.baseurl}}{{post.url}}">{{post.title}}</a></h3>
+            {% if post.description %}<p>{{post.description}}</p>{% endif %}
+          </article>
+          {% endfor %}
+        </section>
+        <aside class="side">
+          <div class="topics" id="chu-de">
+            <h2>Chủ đề</h2>
+            {% for c in site.categories %}<button type="button" class="category">{{c[0]}}</button>{% endfor %}
+          </div>
+          {% include bio.html %}
+        </aside>
+      </div>
     </main>
-    {% include category-modal.html%}
+    {% include footer.html %}
+    {% include category-modal.html %}
   </body>
 </html>
