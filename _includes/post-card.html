@@ -1,0 +1,5 @@
+<article class="card" data-post="{{include.post.url}}">
+  <div class="mono"><span class="badge-new" hidden>Mới</span>{{include.post.date | date: "%d/%m/%Y"}} · {% include reading-time.html content=include.post.content %} · {{include.post.categories | join: " · "}}</div>
+  <h3><a href="{{site.baseurl}}{{include.post.url}}">{{include.post.title}}</a></h3>
+  {% if include.post.description %}<p>{{include.post.description}}</p>{% endif %}
+</article>

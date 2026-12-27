@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="vi">
+  {% include head.html %}
+  <body>
+    {% include header.html %}
+    <main class="wrap columns">
+      <section class="feed">
+        <h1 class="article-title">{{page.title}}</h1>
+        {% for t in site.data.topics %}{% assign n = site.categories[t.name].size | default: 0 %}{% if n > 0 %}
+        <article class="card">
+          <div class="mono">{{n}} bài</div>
+          <h2><a href="{{site.baseurl}}/chu-de/{{t.slug}}/">{{t.name}}</a></h2>
+          <p>{{t.description}}</p>
+        </article>{% endif %}{% endfor %}
+      </section>
+    </main>
+    {% include footer.html %}
+  </body>
+</html>

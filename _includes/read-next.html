@@ -1,0 +1,6 @@
+{% assign shown = 0 %}{% capture items %}{% for want in (1..3) reversed %}{% for p in site.posts limit: 90 %}{% if shown < 3 and p.url != page.url %}{% assign shared = 0 %}{% assign names = "" %}{% for c in p.categories %}{% if page.categories contains c %}{% assign shared = shared | plus: 1 | at_most: 3 %}{% if names != "" %}{% assign names = names | append: ", " %}{% endif %}{% assign names = names | append: c %}{% endif %}{% endfor %}{% if shared == want %}{% assign shown = shown | plus: 1 %}
+    <li><a href="{{site.baseurl}}{{p.url}}">{{p.title}}</a><div class="mono">Cùng chủ đề {{names}} · {% include reading-time.html content=p.content %}</div></li>{% endif %}{% endif %}{% endfor %}{% endfor %}{% endcapture %}{% if shown > 0 %}<section class="read-next" aria-label="Đọc tiếp">
+  <h2>Đọc tiếp</h2>
+  <ul>{{items}}
+  </ul>
+</section>{% endif %}

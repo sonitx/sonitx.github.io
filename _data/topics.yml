@@ -1,0 +1,18 @@
+- name: "AI system"
+  slug: ai-system
+  description: "Kiến trúc suy luận LLM, AI agent, RAG và cách vận hành hệ thống AI trong production, kèm lời khuyên cho architect."
+- name: "Kiến trúc hệ thống"
+  slug: kien-truc-he-thong
+  description: "Cách thiết kế, đánh đổi và ra quyết định kiến trúc trong hệ thống thực tế, kèm lời khuyên cho Solution Architect."
+- name: "Hệ phân tán"
+  slug: he-phan-tan
+  description: "Replication, đồng thuận, CDC, streaming và các lỗi khó thấy trong hệ phân tán, kèm lời khuyên cho architect."
+- name: "Database"
+  slug: database
+  description: "PostgreSQL, định dạng bảng mở, độ bền dữ liệu, khả năng sẵn sàng và cách chọn database, kèm lời khuyên cho architect."
+- name: "Hiệu năng"
+  slug: hieu-nang
+  description: "Đo đạc, tìm nút thắt và tối ưu hiệu năng từ mã nguồn đến hạ tầng, kèm lời khuyên cho architect."
+- name: "Ngôn ngữ lập trình"
+  slug: ngon-ngu-lap-trinh
+  description: "Rust, Go, Python và các thay đổi về ngôn ngữ, trình biên dịch đáng để architect quan tâm."

@@ -4,17 +4,26 @@
   <body>
     {% include header.html %}
     <main class="wrap columns">
-      <article class="article post">
+      <article class="article post"{% if page.collection == "posts" %} data-current="{{page.url}}"{% endif %}>
         <div class="article-header">
-          {% if page.collection == "posts" %}<div class="mono">{{page.date | date: "%d/%m/%Y"}}</div>{% endif %}
+          {% if page.collection == "posts" %}<div class="mono">{{page.date | date: "%d/%m/%Y"}} · {% include reading-time.html content=content %}</div>{% endif %}
           <h1 class="article-title">{{page.title}}</h1>
           <div class="categories">
-            {% for c in page.categories %}<button type="button" class="category">{{c}}</button>{% endfor %}
+            {% for c in page.categories %}{% include topic-link.html name=c %}{% endfor %}
           </div>
         </div>
+        {% if page.highlights %}
+        <section class="highlights" aria-label="Ý chính">
+          <h2>{{page.highlights | size}} ý chính</h2>
+          <ul>{% for h in page.highlights %}<li>{{h}}</li>{% endfor %}</ul>
+        </section>
+        {% endif %}
+        <details class="toc-mobile" hidden><summary>Trong bài này</summary></details>
         {% assign body = content | replace: '<p><strong>Lời khuyên cho architect:</strong>', '<p class="tip"><strong>Lời khuyên cho architect:</strong>' | replace: '<table>', '<div class="table-wrap"><table>' | replace: '</table>', '</table></div>' %}
         <div class="content">{{body}}</div>
         {% if page.collection == "posts" %}
+        {% include read-next.html %}
+        {% include follow.html %}
         <nav class="post-nav" aria-label="Bài viết khác">
           {% if page.previous.url %}<p>← Bài trước: <a href="{{site.baseurl}}{{page.previous.url}}">{{page.previous.title}}</a></p>{% endif %}
           {% if page.next.url %}<p>Bài sau: <a href="{{site.baseurl}}{{page.next.url}}">{{page.next.title}}</a> →</p>{% endif %}
@@ -26,18 +35,19 @@
       </aside>
     </main>
     {% include footer.html %}
-    {% include category-modal.html %}
     <script>
       (function () {
-        var toc = document.querySelector(".toc");
+        var tocs = document.querySelectorAll(".toc, .toc-mobile");
         var heads = document.querySelectorAll(".content h2[id]");
         heads.forEach(function (h) {
-          var a = document.createElement("a");
-          a.href = "#" + h.id;
-          a.textContent = h.textContent;
-          toc.appendChild(a);
+          tocs.forEach(function (toc) {
+            var a = document.createElement("a");
+            a.href = "#" + h.id;
+            a.textContent = h.textContent;
+            toc.appendChild(a);
+          });
         });
-        if (heads.length > 1) toc.hidden = false;
+        if (heads.length > 1) tocs.forEach(function (toc) { toc.hidden = false; });
       })();
     </script>
   </body>

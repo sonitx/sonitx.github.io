@@ -5,6 +5,8 @@ url: "https://sonitx.github.io"
 lang: vi_VN
 timezone: Asia/Ho_Chi_Minh
 image: /assets/images/og-default.png
+# Tên kênh Telegram, không có @. Để trống thì nút Telegram được ẩn.
+telegram:
 markdown: kramdown
 
 # for atom feed

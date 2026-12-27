@@ -4,6 +4,10 @@ title: "Bản Tin Solution Architect ngày 26/12/2026: Debezium, Postgres, AI ag
 date: 2026-12-26 08:00:00 +0700
 categories: ["Database", "Hệ phân tán", "AI system"]
 description: "Bản tin cho Solution Architect 26/12: lỗi mất dữ liệu trong Debezium, đúng đắn phần mềm, Postgres HA tiết kiệm, suy luận LLM và sandbox cho AI agent."
+highlights:
+  - "Pipeline CDC cần job đối soát định kỳ: một công cụ kiểm chứng báo 19 bug mất dữ liệu âm thầm trong Debezium."
+  - "Với Postgres, hãy tách yêu cầu về độ bền dữ liệu (RPO) khỏi khả năng sẵn sàng (RTO) trước khi chọn số bản sao."
+  - "Coi AI agent như mã không đáng tin: đặt credential, chính sách và log ngoài tầm với của nó."
 ---
 
 Chủ đề hôm nay là **độ tin cậy**: từ pipeline dữ liệu, phần mềm hệ thống, cơ sở dữ liệu cho đến hạ tầng AI. Bạn sẽ thấy một công cụ tìm ra nhiều lỗi mất dữ liệu âm thầm trong Debezium, một kỹ sư AWS nhìn lại những gì kiểm chứng hình thức đã bỏ sót, cách giữ Postgres không mất dữ liệu mà không cần ba máy chủ đầy đủ, kiến trúc suy luận LLM của Cloudflare và cách Netflix cách ly AI agent. Vì đây là bản tổng hợp bù, một số bài đăng từ đầu và giữa tháng 12. Cuối bài có 5 repo GitHub nổi bật trong tuần.

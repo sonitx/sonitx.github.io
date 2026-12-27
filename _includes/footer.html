@@ -1,2 +1,3 @@
-<footer class="site-footer">&copy; 2024–{{ 'now' | date: "%Y" }} {{site.title}}</footer>
+<footer class="site-footer">&copy; 2024–{{ 'now' | date: "%Y" }} {{site.title}} · <a href="{{site.baseurl}}/feed.xml">RSS</a>{% if site.telegram %} · <a href="https://t.me/{{site.telegram}}">Telegram</a>{% endif %}</footer>
+<script src="{{site.baseurl}}/assets/js/new-posts.js" defer></script>
 <script src="{{site.baseurl}}/assets/js/mode.js" defer></script>

@@ -1,0 +1,1 @@
+{% assign t = site.data.topics | where: "name", include.name | first %}{% if t %}<a class="category" href="{{site.baseurl}}/chu-de/{{t.slug}}/">{{t.name}}</a>{% else %}<span class="category">{{include.name}}</span>{% endif %}

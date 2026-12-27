@@ -4,6 +4,10 @@ title: "Bản Tin Solution Architect ngày 27/12/2026: Iceberg, Flink, Rust"
 date: 2026-12-27 08:00:00 +0700
 categories: ["Database", "Kiến trúc hệ thống", "Ngôn ngữ lập trình"]
 description: "Bản tin cho Solution Architect 27/12: bug trong Apache Iceberg, lưu ý khi nâng Flink 2.4, tốc độ biên dịch Rust, bảo mật hyper và Rust trên GPU."
+highlights:
+  - "Nhiều engine cùng ghi vào một bảng Iceberg thì phải kiểm thử xung đột commit cho từng cặp thao tác."
+  - "Khoan nâng Flink 2.4.0 nếu job phụ thuộc unaligned checkpoint, vì khôi phục có thể âm thầm mất source split."
+  - "Khi chọn dependency, hãy xem cả số maintainer và năng lực xử lý báo cáo bảo mật của dự án."
 ---
 
 Bản tin hôm nay xoay quanh một câu hỏi quen thuộc với người làm kiến trúc: **hệ thống đúng đến đâu, và ta kiểm chứng điều đó bằng cách nào?** Một công cụ kiểm chứng tự động tìm ra hàng loạt lỗi trong Apache Iceberg. Apache Flink ra phiên bản mới kèm một giới hạn có thể làm mất dữ liệu. Ở tầng ngôn ngữ, trình biên dịch Rust đang trả giá tốc độ để đổi lấy tính đúng đắn, còn maintainer thư viện HTTP hyper bị quá tải vì báo cáo bảo mật do AI viết. Cuối cùng là một thử nghiệm chạy mã Rust thông thường trên GPU. Mỗi mục đều có lời khuyên để bạn áp dụng vào dự án, cùng 5 repo GitHub nổi bật trong tuần.

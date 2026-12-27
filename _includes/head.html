@@ -4,6 +4,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   {% seo %}
   {% feed_meta %}
+  {% if page.topic and site.categories[page.topic] == nil %}<meta name="robots" content="noindex" />{% endif %}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" />
@@ -11,7 +12,6 @@
   <link rel="stylesheet" href="{{site.baseurl}}/assets/css/syntax.css" />
   {% endif %}
   <link rel="stylesheet" href="{{site.baseurl}}/assets/css/site.css" />
-  <script src="{{site.baseurl}}/assets/js/categories.js"></script>
   <script>
     const currentTheme = localStorage.getItem("theme");
     if (currentTheme) {

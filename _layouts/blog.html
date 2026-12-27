@@ -9,10 +9,11 @@
           <div class="hero-text">
             <div class="mono">// dành cho Solution Architect</div>
             <h1>Thiết kế hệ thống tốt hơn, mỗi ngày một chút</h1>
-            <p>Tin công nghệ chọn lọc và lời khuyên thực tế về AI system, kiến trúc, database và hiệu năng.</p>
+            <p>Tin công nghệ chọn lọc và lời khuyên thực tế về AI system, kiến trúc, database và hiệu năng. <strong>Bản tin mới mỗi sáng, khoảng 8h, đọc trong khoảng 5 phút.</strong></p>
             <div class="actions">
               {% assign latest = site.posts.first %}
               {% if latest %}<a class="btn primary" href="{{site.baseurl}}{{latest.url}}">Đọc bản tin mới nhất</a>{% endif %}
+              {% if site.telegram %}<a class="btn" href="https://t.me/{{site.telegram}}" target="_blank" rel="noopener">Nhận tin qua Telegram</a>{% endif %}
               <a class="btn" href="{{site.baseurl}}/gioi-thieu/">Về trang này</a>
             </div>
           </div>
@@ -32,24 +33,15 @@
       <div class="wrap columns">
         <section class="feed">
           <h2>Bản tin mới nhất</h2>
-          {% for post in site.posts %}
-          <article class="card">
-            <div class="mono">{{post.date | date: "%d/%m/%Y"}} · {{post.categories | join: " · "}}</div>
-            <h3><a href="{{site.baseurl}}{{post.url}}">{{post.title}}</a></h3>
-            {% if post.description %}<p>{{post.description}}</p>{% endif %}
-          </article>
-          {% endfor %}
+          <p id="new-count" class="mono" hidden></p>
+          {% for post in site.posts %}{% include post-card.html post=post %}{% endfor %}
         </section>
         <aside class="side">
-          <div class="topics" id="chu-de">
-            <h2>Chủ đề</h2>
-            {% for c in site.categories %}<button type="button" class="category">{{c[0]}}</button>{% endfor %}
-          </div>
+          {% include topic-list.html %}
           {% include bio.html %}
         </aside>
       </div>
     </main>
     {% include footer.html %}
-    {% include category-modal.html %}
   </body>
 </html>
