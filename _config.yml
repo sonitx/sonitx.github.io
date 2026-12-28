@@ -6,7 +6,7 @@ lang: vi_VN
 timezone: Asia/Ho_Chi_Minh
 image: /assets/images/og-default.png
 # Tên kênh Telegram, không có @. Để trống thì nút Telegram được ẩn.
-telegram: it_solution_architecture
+telegram: it_newsfeed
 markdown: kramdown
 
 # for atom feed
