@@ -35,11 +35,38 @@ def load_post(path)
   data.merge("link" => "#{SITE}/posts/#{slug}/")
 end
 
+def esc(value)
+  CGI.escapeHTML(value.to_s.strip)
+end
+
+# Nội dung lấy từ mục "telegram" trong front matter của bài:
+#   telegram:
+#     hook: "1 câu mở đầu"
+#     items:
+#       - { icon: "🚦", title: "Tiêu đề tin", text: "Chuyện gì xảy ra", tip: "Việc nên làm" }
+#     more: ["Tin còn lại", "..."]
+# Bài không có mục này thì dùng highlights, rồi đến description.
 def message(post)
-  points = Array(post["highlights"]).map { |h| "• #{CGI.escapeHTML(h)}" }
-  points = [CGI.escapeHTML(post["description"].to_s)] if points.empty?
-  ["<b>#{CGI.escapeHTML(post['title'])}</b>", points.join("\n\n"),
-   "<a href=\"#{post['link']}\">Đọc bài đầy đủ</a>"].join("\n\n")
+  tg = post["telegram"].is_a?(Hash) ? post["telegram"] : {}
+  items = Array(tg["items"]).select { |i| i.is_a?(Hash) && i["title"] }
+  heading = post["title"].to_s
+  if items.any?
+    # Tên các tin đã nằm bên dưới, nên dòng đầu chỉ cần tên bản tin và ngày.
+    heading = heading.split(": ", 2).first if heading.start_with?("Bản Tin")
+    body = items.map do |i|
+      lines = ["#{esc(i['icon'] || '🔹')} <b>#{esc(i['title'])}</b>"]
+      lines << esc(i["text"]) if i["text"]
+      lines << "👉 <i>#{esc(i['tip'])}</i>" if i["tip"]
+      lines.join("\n")
+    end
+    more = Array(tg["more"])
+    body << (["➕ <b>Cũng có trong bài</b>"] + more.map { |m| "• #{esc(m)}" }).join("\n") if more.any?
+  else
+    body = Array(post["highlights"]).map { |h| "💡 #{esc(h)}" }
+    body = [esc(post["description"])] if body.empty?
+  end
+  ["🗞 <b>#{esc(heading)}</b>", (esc(tg["hook"]) if tg["hook"]), *body,
+   "📖 <a href=\"#{post['link']}\"><b>Đọc bài đầy đủ</b></a>"].compact.join("\n\n")
 end
 
 # Đợi GitHub Pages đăng bài xong, để link không bị 404.
@@ -72,8 +99,8 @@ when "send", "preview"
   else
     posts.each do |p|
       wait_until_live(p["link"])
-      api("sendMessage", "chat_id" => "@#{CHANNEL}", "text" => message(p), "parse_mode" => "HTML")
-      puts "Đã gửi: #{p['link']}"
+      sent = api("sendMessage", "chat_id" => "@#{CHANNEL}", "text" => message(p), "parse_mode" => "HTML")
+      puts "Đã gửi: #{p['link']} (https://t.me/#{CHANNEL}/#{sent['message_id']})"
     end
   end
 else

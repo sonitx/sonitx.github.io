@@ -8,6 +8,25 @@ highlights:
   - "Bộ đếm toàn cầu có thể trễ, nên hãy giữ thêm giới hạn cục bộ để vẫn được bảo vệ khi mất đồng bộ."
   - "Thay đổi cấu hình cũng cần canary, và khi không đọc được chỉ số sức khoẻ thì đừng mở rộng thêm người dùng."
   - "Bản sao chỉ đọc nên dựng lại được từ nguồn gốc, ghi idempotent và được đối soát định kỳ với một bản khác."
+telegram:
+  hook: "Hôm nay: chặn lạm dụng API, tránh sập vì đổi cấu hình, và lý do Postgres báo hết bộ nhớ khi RAM vẫn trống."
+  items:
+    - icon: "🚦"
+      title: "API key bị lạm dụng từ nhiều nơi? Cloudflare đã đếm được"
+      text: "Trước đây mỗi trung tâm dữ liệu đếm riêng, nên một key gọi từ nhiều nơi có thể vượt hạn mức mà không ai phát hiện. Bản mới gộp thành một con số chung."
+      tip: "Vẫn nên giữ giới hạn ở từng nơi, vì số đếm chung có thể đến trễ."
+    - icon: "🐤"
+      title: "Grab thử cấu hình mới trên một nhóm nhỏ trước"
+      text: "Trước đây, một thay đổi được duyệt là tới mọi người dùng cùng lúc. Giờ Grab mở dần từng nhóm và quay lại bản cũ được nếu có lỗi."
+      tip: "Làm trước với cấu hình rủi ro cao như giá, định tuyến, hạn mức."
+    - icon: "🐘"
+      title: "Postgres báo hết bộ nhớ dù còn 4,5 GiB RAM trống"
+      text: "ClickHouse kể lại sự cố: một extension nạp sẵn mô hình lớn, khiến máy không mở thêm được kết nối nào."
+      tip: "Thử mỗi extension nạp sẵn ở số kết nối tối đa trước khi lên production."
+  more:
+    - "🎬 Netflix nối dữ liệu quảng cáo từ nhiều dịch vụ thành một đồ thị"
+    - "🦀 REFLEX báo cáo 48 bug trong các hệ thống Rust"
+    - "⭐ 5 repo GitHub đáng chú ý"
 ---
 
 Năm bài hôm nay cùng chạm vào một câu hỏi: **hệ thống nên làm gì khi trạng thái nó đang thấy khác với trạng thái thật?** Bộ đếm rate limiting của Cloudflare luôn trễ một chút so với lưu lượng toàn cầu. Đồ thị quảng cáo của Netflix chạy sau dữ liệu gốc vài giây. Grab phải quyết định có mở rộng một thay đổi cấu hình hay không khi chỉ số sức khoẻ bị thiếu. Với Postgres, máy còn trống nhiều RAM mà kernel vẫn từ chối cấp phát. Cuối cùng, REFLEX tìm cách chứng minh mã Rust đang chạy khớp với đặc tả. Điểm chung của các thiết kế tốt là nói rõ độ trễ chấp nhận được và chọn sẵn cách xử lý an toàn. Cuối bài là 5 repo GitHub đáng chú ý.
